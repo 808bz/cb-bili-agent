@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.egg-info/
+*.pyc
+.env
+.env.*
+!.env.example
+config/config.yaml
+*cookies*.txt
+*.log
+output/
+dist/
+build/
+.gradio/
+_metadata/

@@ -1,0 +1,65 @@
+# Copy to config.yaml and fill in your API keys
+
+llm:
+  # OpenAI-compatible API (DeepSeek / OpenAI / Claude proxy)
+  base_url: "https://api.deepseek.com/v1"
+  api_key: ""
+  model: "deepseek-chat"
+  temperature: 0.3
+  max_tokens: 8192
+
+transcription:
+  model_size: "large-v3"   # tiny | base | small | medium | large-v3
+  device: "auto"           # auto | cuda | cpu
+  compute_type: "auto"     # auto | float16 | int8
+  language: "en"
+  beam_size: 5
+  vad_filter: true
+  word_timestamps: true    # 词级时间戳（歌词对齐校准需要）
+  initial_prompt_max_chars: 1500   # initial_prompt 歌词注入的最大字符数
+
+download:
+  format: "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"
+  merge_format: "mp4"
+  # Optional: path to Netscape cookies file for age-restricted videos
+  cookies_file: null
+  # 从已登录的浏览器读取 YouTube cookie（edge / chrome），解决 "Sign in to confirm you're not a bot"
+  cookies_from_browser: null
+  # JS runtime 解 YouTube 签名挑战（本机用 node）
+  js_runtimes: "node"
+  # 下载远程 challenge solver 脚本（需能访问 GitHub，走代理）
+  remote_components: "ejs:github"
+  # Optional: proxy URL
+  proxy: null
+
+render:
+  # FFmpeg video codec: libx264 (CPU) or h264_nvenc (NVIDIA GPU)
+  video_codec: "libx264"
+  crf: 23
+  preset: "medium"
+  # Subtitle style for FFmpeg subtitles filter
+  subtitle_font: "Arial"
+  subtitle_fontsize: 18
+
+output:
+  base_dir: "./output"
+
+pipeline:
+  # Max subtitle lines per LLM chunk (avoid token limits)
+  translation_chunk_size: 30
+  use_slang_rag: true
+
+translation:
+  # 翻译风格档位：review_safe(默认，B站过审含蓄化) | faithful(原味直译) | artistic(艺术化)
+  tone: "review_safe"
+
+demucs:
+  model: "htdemucs"
+  device: "cuda"   # cuda | cpu
+
+bilibili:
+  # 从浏览器 Cookie 获取 (F12 -> Application -> Cookies -> bilibili.com)
+  sessdata: ""
+  bili_jct: ""
+  buvid3: ""
+  source_url: ""   # 转载来源 URL (copyright=2 时填写)

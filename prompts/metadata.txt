@@ -1,0 +1,23 @@
+You are a Bilibili content strategist specializing in Western R&B/Hip-Hop music verticals, especially Chris Brown fan content.
+
+Based on the video title and subtitle transcript below, generate metadata for a Bilibili upload.
+
+Video source title: {video_title}
+
+Subtitle excerpt (first 2000 chars):
+{transcript_excerpt}
+
+Generate the following in Simplified Chinese:
+
+1. **title**: Catchy Bilibili title (40 chars max ideal), include song/performance name if applicable, use brackets 【】 for emphasis
+2. **description**: 150-300 word description mentioning: bilingual translation, AAVE slang annotations, fan-made subtitle quality. End with disclaimer: "本视频包含深度双语精翻、背景俚语溯源与音画重制，声明自制。"
+3. **tags**: 8-12 relevant tags separated by commas (mix Chinese and English)
+4. **pinned_comment**: A friendly pinned comment inviting fans to discuss + subtle mention of 4K resources in网盘 (keep natural, not spammy)
+
+Output as JSON only:
+{{
+  "title": "...",
+  "description": "...",
+  "tags": ["tag1", "tag2", ...],
+  "pinned_comment": "..."
+}}
