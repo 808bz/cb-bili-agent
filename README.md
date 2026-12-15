@@ -6,6 +6,8 @@
 
 [创建任务](docs/cb-newtask.png) · [逐句审校](docs/cb-review.png) · [导出发布](docs/cb-export.png) · [字幕样例](docs/example.ass)
 
+[▶ 观看操作录屏 · 双语字幕审校与本地压制 · 16 秒](https://808bz.github.io/portfolio/demo-z/cb.mp4)
+
 ![双语字幕审校界面](docs/cb-review.png)
 
 ## 一次制作如何完成
@@ -46,6 +48,8 @@ Copy-Item config/config.example.yaml config/config.yaml
 ~~~
 
 打开 http://127.0.0.1:7860 ，用一小段有权处理的素材创建任务，转写后逐句检查时间轴，再导出。第一次使用可能需要下载模型。输出默认位于 output/。
+
+录屏从已准备好双语字幕的本地示例任务开始，展示保存与压制。已有字幕时可不配置模型密钥完成压制，此时沿用已有文案。自动翻译和生成发布文案仍需要模型服务。
 
 ## 适用范围
 

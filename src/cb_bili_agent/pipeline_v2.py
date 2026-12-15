@@ -266,7 +266,14 @@ def render_task(
     render_video(video_path, ass_path, output_video, config, cancel_event=cancel_event)
 
     metadata_txt = work_dir / "bilibili_metadata.txt"
-    metadata = generate_metadata(task.title, entries, metadata_txt, config)
+    if config.get("llm", {}).get("api_key"):
+        metadata = generate_metadata(task.title, entries, metadata_txt, config)
+    else:
+        # Reviewing local subtitles and rendering video do not need a remote LLM.
+        metadata = {"title": task.title, **(task.metadata or {})}
+        metadata_txt.write_text(
+            metadata["title"] + "\n" + metadata.get("description", ""), encoding="utf-8"
+        )
 
     task.ass_path = str(ass_path.resolve())
     task.output_video = str(output_video.resolve())
@@ -276,3 +283,5 @@ def render_task(
     task.status = "rendered"
     task.save()
     return task
+
+
